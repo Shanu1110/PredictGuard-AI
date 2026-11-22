@@ -1,0 +1,10 @@
+seed,experiment,average_precision,model
+11,baseline,0.7891474896610974,LightGBM
+11,engineered,0.8633217126497008,LightGBM
+11,engineered_no_type,0.84650529016989,LightGBM
+21,baseline,0.7612497855748208,LightGBM
+21,engineered,0.8392680027897647,LightGBM
+21,engineered_no_type,0.8320370443636955,LightGBM
+31,baseline,0.854462667557172,LightGBM
+31,engineered,0.909262101541643,LightGBM
+31,engineered_no_type,0.8969955773480478,LightGBM

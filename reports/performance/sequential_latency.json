@@ -1,0 +1,14 @@
+{
+  "target_url": "http://127.0.0.1:8000",
+  "warmup_requests": 10,
+  "measured_requests": 100,
+  "successful_requests": 100,
+  "failed_requests": 0,
+  "error_rate": 0.0,
+  "p50_ms": 31.536050024442375,
+  "p95_ms": 47.32303500059061,
+  "p99_ms": 57.964054992189695,
+  "mean_ms": 33.06486899848096,
+  "max_ms": 69.88909997744486,
+  "requests_per_second": 30.24144497499107
+}

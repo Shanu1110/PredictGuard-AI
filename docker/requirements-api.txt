@@ -1,0 +1,4 @@
+autogluon.tabular[lightgbm]==1.6.3
+fastapi
+uvicorn
+pydantic-settings

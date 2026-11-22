@@ -1,0 +1,207 @@
+Verbosity: 2 (Standard Logging)
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+=================== System Info ===================
+AutoGluon Version:  1.6.3
+Python Version:     3.13.0
+Operating System:   Windows
+Platform Machine:   AMD64
+Platform Version:   10.0.26300
+CPU Count:          8
+Pytorch Version:    Can't import torch
+CUDA Version:       Can't get cuda version from torch
+Memory Avail:       9.34 GB / 23.89 GB (39.1%)
+Disk Space Avail:   161.77 GB / 200.00 GB (80.9%)
+===================================================
+Presets specified: ['medium_quality']
+Using hyperparameters preset: hyperparameters='default'
+Beginning AutoGluon training ... Time limit = 180s
+AutoGluon will save models to "O:\Projects\PredictGuard-ai\models\baseline_v1"
+Train Data Rows:    8000
+Train Data Columns: 6
+Label Column:       Machine failure
+Problem Type:       binary
+Preprocessing data...
+Selected class <--> label mapping:  class 1 = 1, class 0 = 0
+Using Feature Generators to preprocess the data ...
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    9563.21 MB
+	Train Data (Original)  Memory Usage: 0.69 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+		Fitting CategoryFeatureGenerator...
+			Fitting CategoryMemoryMinimizeFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Types of features in original data (raw dtype, special dtypes):
+		('float', [])  : 3 | ['Air temperature', 'Process temperature', 'Torque']
+		('int', [])    : 2 | ['Rotational speed', 'Tool wear']
+		('object', []) : 1 | ['Type']
+	Types of features in processed data (raw dtype, special dtypes):
+		('category', []) : 1 | ['Type']
+		('float', [])    : 3 | ['Air temperature', 'Process temperature', 'Torque']
+		('int', [])      : 2 | ['Rotational speed', 'Tool wear']
+	0.1s = Fit runtime
+	6 features in original data used to generate 6 features in processed data.
+	Train Data (Processed) Memory Usage: 0.31 MB (0.0% of available memory)
+Data preprocessing and feature engineering runtime = 0.08s ...
+AutoGluon will gauge predictive performance using evaluation metric: 'average_precision'
+	This metric expects predicted probabilities rather than predicted class labels, so you'll need to use predict_proba() instead of predict()
+	To change this, specify the eval_metric parameter of Predictor()
+Automatically generating train/validation split with holdout_frac=0.1, Train Rows: 7200, Val Rows: 800
+User-specified model hyperparameters to be fit:
+{
+	'NN_TORCH': [{}],
+	'GBM': [{'extra_trees': True, 'ag_args': {'name_suffix': 'XT'}}, {}, {'learning_rate': 0.03, 'num_leaves': 128, 'feature_fraction': 0.9, 'min_data_in_leaf': 3, 'ag_args': {'name_suffix': 'Large', 'priority': 0, 'hyperparameter_tune_kwargs': None}}],
+	'CAT': [{}],
+	'XGB': [{}],
+	'FASTAI': [{}],
+	'RF': [{'criterion': 'gini', 'ag_args': {'name_suffix': 'Gini', 'problem_types': ['binary', 'multiclass']}}, {'criterion': 'entropy', 'ag_args': {'name_suffix': 'Entr', 'problem_types': ['binary', 'multiclass']}}, {'criterion': 'squared_error', 'ag_args': {'name_suffix': 'MSE', 'problem_types': ['regression', 'quantile']}}],
+	'XT': [{'criterion': 'gini', 'ag_args': {'name_suffix': 'Gini', 'problem_types': ['binary', 'multiclass']}}, {'criterion': 'entropy', 'ag_args': {'name_suffix': 'Entr', 'problem_types': ['binary', 'multiclass']}}, {'criterion': 'squared_error', 'ag_args': {'name_suffix': 'MSE', 'problem_types': ['regression', 'quantile']}}],
+}
+Fitting 11 L1 models, fit_strategy="sequential" ...
+Fitting model: LightGBMXT ... Training model for up to 179.92s of the 179.91s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.1/9.3 GB
+	0.7899	 = Validation score   (average_precision)
+	7.29s	 = Training   runtime
+	0.05s	 = Validation runtime
+Fitting model: LightGBM ... Training model for up to 172.29s of the 172.29s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.1/9.1 GB
+	0.9044	 = Validation score   (average_precision)
+	5.28s	 = Training   runtime
+	0.03s	 = Validation runtime
+Fitting model: RandomForestGini ... Training model for up to 166.83s of the 166.83s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.0/9.1 GB
+	0.8331	 = Validation score   (average_precision)
+	3.68s	 = Training   runtime
+	0.2s	 = Validation runtime
+Fitting model: RandomForestEntr ... Training model for up to 162.89s of the 162.89s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.0/9.1 GB
+	0.8361	 = Validation score   (average_precision)
+	2.45s	 = Training   runtime
+	0.24s	 = Validation runtime
+Fitting model: CatBoost ... Training model for up to 160.11s of the 160.11s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0
+	0.841	 = Validation score   (average_precision)
+	38.21s	 = Training   runtime
+	0.0s	 = Validation runtime
+Fitting model: ExtraTreesGini ... Training model for up to 121.89s of the 121.89s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.0/9.2 GB
+	0.8322	 = Validation score   (average_precision)
+	1.1s	 = Training   runtime
+	0.11s	 = Validation runtime
+Fitting model: ExtraTreesEntr ... Training model for up to 120.63s of the 120.63s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.0/9.2 GB
+	0.8272	 = Validation score   (average_precision)
+	1.08s	 = Training   runtime
+	0.1s	 = Validation runtime
+Fitting model: NeuralNetFastAI ... Training model for up to 119.40s of the 119.39s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.0/9.2 GB
+	Warning: Exception caused NeuralNetFastAI to fail during training (ImportError)... Skipping this model.
+		Import fastai failed. A quick tip is to install via `pip install autogluon.tabular[fastai]==1.6.3`. 
+Fitting model: XGBoost ... Training model for up to 119.26s of the 119.26s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0
+	Warning: Exception caused XGBoost to fail during training (ImportError)... Skipping this model.
+		`import xgboost` failed. A quick tip is to install via `pip install autogluon.tabular[xgboost]==1.6.3`.
+Fitting model: NeuralNetTorch ... Training model for up to 119.16s of the 119.16s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.0/9.2 GB
+	Warning: Exception caused NeuralNetTorch to fail during training (ImportError)... Skipping this model.
+		Unable to import dependency torch
+A quick tip is to install via `pip install torch`.
+The minimum torch version is currently 2.10.
+Fitting model: LightGBMLarge ... Training model for up to 119.05s of the 119.04s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting with cpus=2, gpus=0, mem=0.1/9.2 GB
+	0.7918	 = Validation score   (average_precision)
+	1.74s	 = Training   runtime
+	0.01s	 = Validation runtime
+Fitting model: WeightedEnsemble_L2 ... Training model for up to 179.92s of the 117.10s of remaining time.
+	Failed to import torch or check CUDA availability!Please ensure you have the correct version of PyTorch installed by running `pip install -U torch`
+	Fitting 1 model on all data | Fitting with cpus=2, gpus=0, mem=0.0/9.2 GB
+	Ensemble Weights: {'LightGBM': 0.636, 'ExtraTreesGini': 0.318, 'RandomForestEntr': 0.045}
+	0.9256	 = Validation score   (average_precision)
+	0.17s	 = Training   runtime
+	0.0s	 = Validation runtime
+AutoGluon training complete, total runtime = 63.75s ... Best model: WeightedEnsemble_L2 | Estimated inference throughput: 2114.7 rows/s (800 batch size)
+TabularPredictor saved. To load, use: predictor = TabularPredictor.load("O:\Projects\PredictGuard-ai\models\baseline_v1")
+Downloading AI4I 2020 dataset...
+
+Dataset shape: (10000, 7)
+
+First five rows:
+  Type  Air temperature  ...  Tool wear  Machine failure
+0    M            298.1  ...          0                0
+1    L            298.2  ...          3                0
+2    L            298.1  ...          5                0
+3    L            298.2  ...          7                0
+4    L            298.2  ...          9                0
+
+[5 rows x 7 columns]
+
+Target class counts:
+Machine failure
+0    9661
+1     339
+Name: count, dtype: int64
+
+Training rows: 8000
+Testing rows: 2000
+[1000]	valid_set's binary_logloss: 0.0563377	valid_set's average_precision: 0.775923
+
+AUTOGLUON LEADERBOARD
+              model  score_test  score_val       eval_metric  pred_time_test  pred_time_val  fit_time  pred_time_test_marginal  pred_time_val_marginal  fit_time_marginal  stack_level  can_infer  fit_order
+           LightGBM    0.850797   0.904393 average_precision        0.059577       0.030629  5.277418                 0.059577                0.030629           5.277418            1       True          2
+WeightedEnsemble_L2    0.836826   0.925598 average_precision        0.552706       0.378306  8.994163                 0.040562                0.002631           0.173439            2       True          9
+           CatBoost    0.815466   0.840975 average_precision        0.026057       0.004766 38.207852                 0.026057                0.004766          38.207852            1       True          5
+   RandomForestEntr    0.808333   0.836059 average_precision        0.232234       0.238347  2.445473                 0.232234                0.238347           2.445473            1       True          4
+   RandomForestGini    0.804927   0.833083 average_precision        0.250626       0.196061  3.684780                 0.250626                0.196061           3.684780            1       True          3
+      LightGBMLarge    0.791473   0.791805 average_precision        0.047794       0.005212  1.735858                 0.047794                0.005212           1.735858            1       True          8
+         LightGBMXT    0.763270   0.789912 average_precision        0.096661       0.054888  7.288652                 0.096661                0.054888           7.288652            1       True          1
+     ExtraTreesGini    0.739614   0.832249 average_precision        0.220333       0.106698  1.097833                 0.220333                0.106698           1.097833            1       True          6
+     ExtraTreesEntr    0.737832   0.827218 average_precision        0.221225       0.103335  1.079089                 0.221225                0.103335           1.079089            1       True          7
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+           0       0.99      1.00      0.99      1932
+           1       0.98      0.71      0.82        68
+
+    accuracy                           0.99      2000
+   macro avg       0.98      0.85      0.91      2000
+weighted avg       0.99      0.99      0.99      2000
+
+
+CONFUSION MATRIX
+[[1931    1]
+ [  20   48]]
+
+SAMPLE PREDICTIONS
+      actual_failure  predicted_failure  failure_probability
+2997               0                  0         6.079457e-02
+4871               0                  0         6.749256e-06
+3858               0                  0         1.916999e-02
+951                0                  0         1.090525e-03
+6463               0                  0         4.268483e-02
+3264               0                  0         6.378816e-03
+4508               0                  0         1.201825e-02
+2100               0                  0         1.240921e-05
+7885               0                  0         4.441649e-07
+2421               0                  0         2.585194e-02
+
+Saved model to: O:\Projects\PredictGuard-ai\models\baseline_v1

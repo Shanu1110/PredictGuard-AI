@@ -1,0 +1,2 @@
+model,score_val,eval_metric,pred_time_val,fit_time,pred_time_val_marginal,fit_time_marginal,stack_level,can_infer,fit_order
+LightGBM,0.9246672716273442,average_precision,0.0059163570404052734,1.0552918910980225,0.0059163570404052734,1.0552918910980225,1,True,1

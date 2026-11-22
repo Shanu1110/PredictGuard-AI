@@ -1,0 +1,17 @@
+.venv/
+.git/
+.gitignore
+.env
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+backups/
+data/
+models/
+reports/
+notebooks/
+tests/
+logs/
+*.pyc
+*.pkl
+*.log

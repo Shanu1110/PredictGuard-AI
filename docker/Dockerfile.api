@@ -1,0 +1,38 @@
+
+# Match the Python minor version recorded in the saved model metadata.
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PIP_NO_CACHE_DIR=1
+ENV OMP_NUM_THREADS=2
+
+WORKDIR /app
+
+# Minimal Linux system dependencies for Python ML wheels.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dependencies before application source.
+COPY docker/requirements-api.txt /app/requirements.txt
+
+RUN python -m pip install --upgrade pip \
+    && python -m pip install -r /app/requirements.txt
+
+# Copy only backend application code.
+COPY api/ /app/api/
+COPY src/ /app/src/
+
+# Non-root execution.
+RUN useradd --create-home --uid 10001 appuser \
+    && chown -R appuser:appuser /app
+
+USER appuser
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "api.main:app", \
+     "--host", "0.0.0.0", "--port", "8000", \
+     "--workers", "1"]
