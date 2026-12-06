@@ -101,9 +101,3 @@ Monitoring components are designed to support:
 - Prediction probabilities are not guaranteed to be calibrated.
 - The current benchmark is not a fully independent external evaluation.
 - Operational security and cloud deployment require additional verification.
-
-## Intended Use
-
-An educational and portfolio demonstration of practical AutoML, predictive maintenance, ML serving and MLOps engineering.
-
-Not intended for safety-critical or operational maintenance decisions without further validation.
