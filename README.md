@@ -1,9 +1,33 @@
 # PredictGuard AI
-### Predictive Maintenance with AutoGluon, FastAPI and MLOps
 
-PredictGuard AI is an end-to-end machine-failure classification prototype that combines automated machine learning, feature engineering, model evaluation, REST APIs, interactive dashboards and MLOps practices.
+Explore how changing an alert threshold trades missed machine failures for false alarms. The walkthrough uses recorded scores from a synthetic maintenance dataset.
 
-The project demonstrates the development of a predictive maintenance application using the synthetic UCI AI4I 2020 dataset.
+**[Interactive walkthrough](https://shanu1110.github.io/Portfolio-Shanu/demos/#predictguard)** · [Engineering decisions](#engineering-decisions) · [Test evidence](#test-evidence) · [![CI](https://github.com/Shanu1110/PredictGuard-AI/actions/workflows/contracts.yml/badge.svg)](https://github.com/Shanu1110/PredictGuard-AI/actions/workflows/contracts.yml)
+
+[![PredictGuard AI portfolio walkthrough](https://raw.githubusercontent.com/Shanu1110/Shanu1110/565ebdc1edb3c3e1246a00e0241858684d1cdcb6/previews/predictguard.png)](https://shanu1110.github.io/Portfolio-Shanu/demos/#predictguard)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Machine readings] --> B[FastAPI input validation]
+    B --> C[Model inference]
+    C --> D[Failure probability]
+    D --> E[Decision threshold]
+    E --> F[Alert or normal result]
+    B --> G[Request logs and timing]
+```
+
+## Engineering decisions
+
+A decision threshold lets operators change the alert policy without retraining the model. Lowering it can catch more failures at the cost of additional inspections. The API [logs request IDs and duration](api/main.py) to help trace latency. A healthy process still needs a loaded model to serve predictions.
+
+
+## Test evidence
+
+[GitHub Actions run](https://github.com/Shanu1110/PredictGuard-AI/actions/runs/50651570868) · **9 tests passed** · 100% statement coverage of `api.schemas`. The run includes a downloadable JUnit report. Coverage applies only to the named code.
+
+Run `python -m pip install "pydantic>=2,<3" pytest` and `python -m pytest -q test_prediction_contract.py`. [These tests](test_prediction_contract.py) exercise input ranges, batch limits and probability validation without loading a model. They do not measure prediction quality.
 
 ## Problem Statement
 
@@ -48,7 +72,7 @@ Selected candidate: **Tuned LightGBM**
 | F2 Score | 0.8636 |
 | Brier Score | 0.00691 |
 
-The benchmark contains 2,000 records, including 68 failure cases.
+Of 68 failure cases in 2,000 records, 57 were detected and 11 were missed. One of 1,932 non-failures triggered a false alarm.
 
 These results are from a synthetic dataset and a holdout previously inspected during development. They do not represent independently verified production performance.
 
@@ -62,6 +86,8 @@ These results are from a synthetic dataset and a holdout previously inspected du
 | `POST /predict/batch` | Batch prediction |
 
 ## Local Setup
+
+For the model-backed path, use [Compose](compose.yaml) with the model in `models/hpo_experiments/tuned` and the corresponding manifest in `reports/model_manifest.json`. Check `http://localhost:8000/ready` before sending predictions. The hosted walkthrough needs neither file.
 
 1. Install Python 3.11 and create a virtual environment.
 2. Install compatible application dependencies.
